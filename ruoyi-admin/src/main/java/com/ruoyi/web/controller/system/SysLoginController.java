@@ -3,6 +3,11 @@ package com.ruoyi.web.controller.system;
 import java.util.Date;
 import java.util.List;
 import java.util.Set;
+
+import com.alibaba.fastjson2.JSONObject;
+import com.ruoyi.common.utils.http.HttpUtils;
+import com.ruoyi.common.core.domain.entity.WxUser;
+import com.ruoyi.interview.service.IWxUserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -46,6 +51,16 @@ public class SysLoginController
 
     @Autowired
     private ISysConfigService configService;
+    @Autowired
+    private IWxUserService wxUserService;
+    /**
+     * 小程序的appid
+     */
+    private final String APP_ID = "wx53a2ff90fa44a20e";
+    /**
+     * 小程序的secret
+     */
+    private final String SECRET = "b5bd9be7fb724752a41d85f962fc6c68";
 
     /**
      * 登录方法
@@ -72,6 +87,7 @@ public class SysLoginController
     @GetMapping("getInfo")
     public AjaxResult getInfo()
     {
+        // 获取到当前登录的用户 - token
         LoginUser loginUser = SecurityUtils.getLoginUser();
         SysUser user = loginUser.getUser();
         // 角色集合
@@ -127,5 +143,35 @@ public class SysLoginController
             return DateUtils.differentDaysByMillisecond(nowDate, pwdUpdateDate) > passwordValidateDays;
         }
         return false;
+    }
+
+    /**
+     * 微信登录
+     * @param code
+     * @return
+     */
+    @GetMapping("/wechatLogin")
+    public AjaxResult wechatLogin(String code){
+        // 1、根据code获取openid
+        String url = "https://api.weixin.qq.com/sns/jscode2session?appid=APPID&secret=SECRET&js_code=CODE&grant_type=authorization_code";
+        url = url.replace("APPID", APP_ID).replace("SECRET", SECRET).replace("CODE", code);
+        String responseBodyStr = HttpUtils.sendGet(url);
+        String openid = JSONObject.parseObject(responseBodyStr).getString("openid");
+        // 2、根据openid查询数据库中wxUser的信息，如果没有登录过，则创建一个wxUser数据
+        WxUser wxUser = wxUserService.getByOpenid(openid);
+        if(wxUser == null){
+            // 2.1 用户第一次登录，微信用户的信息保存到数据库中
+            wxUser = new WxUser();
+            wxUser.setOpenid(openid);
+            wxUserService.insertWxUser(wxUser);
+        }
+        // 3.后端登录，基于若依的认证，生成token
+        LoginUser loginUser = new  LoginUser();
+        loginUser.setUserId(wxUser.getId());
+        loginUser.setWxUser(wxUser);
+        String token = tokenService.createToken(loginUser);
+
+        // 4、响应数据
+        return AjaxResult.success().put("token", token).put("userInfo", wxUser);
     }
 }

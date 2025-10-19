@@ -119,6 +119,24 @@
             <artifactId>javax.servlet-api</artifactId>
         </dependency>
 
+        <!-- 依赖阿里云短信服务SDK -->
+        <dependency>
+            <groupId>com.aliyun</groupId>
+            <artifactId>alibabacloud-dysmsapi20170525</artifactId>
+        </dependency>
+
+        <!--七牛云SDK-->
+        <dependency>
+            <groupId>com.qiniu</groupId>
+            <artifactId>qiniu-java-sdk</artifactId>
+        </dependency>
+
+        <!--语音交互SDK-->
+        <dependency>
+            <groupId>com.huaweicloud.sdk</groupId>
+            <artifactId>huaweicloud-sdk-sis</artifactId>
+        </dependency>
+
     </dependencies>
 
 </project>

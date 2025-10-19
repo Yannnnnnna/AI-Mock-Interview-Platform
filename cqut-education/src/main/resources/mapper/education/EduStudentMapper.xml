@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.education.mapper.EduStudentMapper">
+    
+    <resultMap type="EduStudent" id="EduStudentResult">
+        <result property="id"    column="id"    />
+        <result property="name"    column="name"    />
+        <result property="code"    column="code"    />
+        <result property="classId"    column="class_id"    />
+        <result property="telephone"    column="telephone"    />
+        <result property="cardId"    column="card_id"    />
+        <result property="birthday"    column="birthday"    />
+        <result property="gender"    column="gender"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectEduStudentVo">
+        select id, name, code, class_id, telephone, card_id, birthday, gender, create_by, create_time, update_by, update_time, remark from edu_student
+    </sql>
+
+    <select id="selectEduStudentList" parameterType="EduStudent" resultMap="EduStudentResult">
+        <include refid="selectEduStudentVo"/>
+        <where>  
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="code != null  and code != ''"> and code = #{code}</if>
+            <if test="classId != null "> and class_id = #{classId}</if>
+            <if test="gender != null  and gender != ''"> and gender = #{gender}</if>
+        </where>
+    </select>
+    
+    <select id="selectEduStudentById" parameterType="Long" resultMap="EduStudentResult">
+        <include refid="selectEduStudentVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertEduStudent" parameterType="EduStudent" useGeneratedKeys="true" keyProperty="id">
+        insert into edu_student
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="name != null and name != ''">name,</if>
+            <if test="code != null and code != ''">code,</if>
+            <if test="classId != null">class_id,</if>
+            <if test="telephone != null">telephone,</if>
+            <if test="cardId != null">card_id,</if>
+            <if test="birthday != null">birthday,</if>
+            <if test="gender != null">gender,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="name != null and name != ''">#{name},</if>
+            <if test="code != null and code != ''">#{code},</if>
+            <if test="classId != null">#{classId},</if>
+            <if test="telephone != null">#{telephone},</if>
+            <if test="cardId != null">#{cardId},</if>
+            <if test="birthday != null">#{birthday},</if>
+            <if test="gender != null">#{gender},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateEduStudent" parameterType="EduStudent">
+        update edu_student
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="code != null and code != ''">code = #{code},</if>
+            <if test="classId != null">class_id = #{classId},</if>
+            <if test="telephone != null">telephone = #{telephone},</if>
+            <if test="cardId != null">card_id = #{cardId},</if>
+            <if test="birthday != null">birthday = #{birthday},</if>
+            <if test="gender != null">gender = #{gender},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteEduStudentById" parameterType="Long">
+        delete from edu_student where id = #{id}
+    </delete>
+
+    <delete id="deleteEduStudentByIds" parameterType="String">
+        delete from edu_student where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

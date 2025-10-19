@@ -135,6 +135,20 @@ export const dynamicRoutes = [
     ]
   },
   {
+    path: '/interview/dimension',
+    component: Layout,
+    hidden: true,
+    permissions: ['interview:dimension:list'],
+    children: [
+      {
+        path: 'index/:positionId(\\d+)',
+        component: () => import('@/views/interview/dimension'),
+        name: 'Data',
+        meta: { title: '岗位考核维度', activeMenu: '/interview/position' }
+      }
+    ]
+  },
+  {
     path: '/monitor/job-log',
     component: Layout,
     hidden: true,

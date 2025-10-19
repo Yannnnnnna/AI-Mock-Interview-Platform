@@ -41,4 +41,8 @@ public class CacheConstants
      * 登录账户密码错误次数 redis key
      */
     public static final String PWD_ERR_CNT_KEY = "pwd_err_cnt:";
+    /**
+     * 短信验证码缓存的key的前缀
+     */
+    public static final String SMS_CODE_PRE = "sms_code:";
 }

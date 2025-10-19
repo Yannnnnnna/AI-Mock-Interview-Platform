@@ -170,4 +170,11 @@ public class Constants
      */
     public static final String[] JOB_ERROR_STR = { "java.net.URL", "javax.naming.InitialContext", "org.yaml.snakeyaml",
             "org.springframework", "org.apache", "com.ruoyi.common.utils.file", "com.ruoyi.common.config", "com.ruoyi.generator" };
+
+    public static final String PHONE_REGEX = "^[1](([3][0-9])|([4][0,1,4-9])|([5][0-3,5-9])|([6][2,5,6,7])|([7][0-8])|([8][0-9])|([9][0-3,5-9]))[0-9]{8}$";
+
+    /**
+     * 七牛云外链的地址前缀
+     */
+    public static final String QINIU_URL_PREFIX = "http://syacvmmq4.hn-bkt.clouddn.com/";
 }
