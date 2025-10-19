@@ -1,0 +1,277 @@
+@charset "UTF-8";
+/**
+ * 这里是uni-app内置的常用样式变量
+ *
+ * uni-app 官方扩展插件及插件市场（https://ext.dcloud.net.cn）上很多三方插件均使用了这些样式变量
+ * 如果你是插件开发者，建议你使用scss预处理，并在插件代码中直接使用这些变量（无需 import 这个文件），方便用户通过搭积木的方式开发整体风格一致的App
+ *
+ */
+/**
+ * 如果你是App开发者（插件使用者），你可以通过修改这些变量来定制自己的插件主题，实现自定义主题功能
+ *
+ * 如果你的项目同样使用了scss预处理，你也可以直接在你的 scss 代码中使用如下变量，同时无需 import 这个文件
+ */
+/* uni.scss */
+/* 颜色变量 */
+/* 行为相关颜色 */
+/* 文字基本颜色 */
+/* 背景颜色 */
+/* 边框颜色 */
+/* 尺寸变量 */
+/* 文字尺寸 */
+/* 图片尺寸 */
+/* Border Radius */
+/* 水平间距 */
+/* 垂直间距 */
+/* 透明度 */
+/* 文章场景相关 */
+.page-container.data-v-93d44bec {
+  min-height: 100vh;
+  background-color: #f7f8fa;
+}
+/* 粘性头部 */
+.sticky-header.data-v-93d44bec {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 99;
+}
+.header.data-v-93d44bec {
+  background-color: #ffffff;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+/* 自定义tabs样式 */
+.custom-tabs.data-v-93d44bec {
+  display: flex;
+  height: 88rpx;
+}
+.custom-tabs .tab-item.data-v-93d44bec {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.custom-tabs .tab-item .tab-text.data-v-93d44bec {
+  font-size: 34rpx;
+  color: #606266;
+  transition: color 0.3s ease;
+}
+.custom-tabs .tab-item .tab-line.data-v-93d44bec {
+  position: absolute;
+  bottom: 0;
+  width: 80rpx;
+  height: 4rpx;
+  background-color: #2979ff;
+  border-radius: 2rpx;
+  -webkit-animation: slideIn-data-v-93d44bec 0.3s ease;
+          animation: slideIn-data-v-93d44bec 0.3s ease;
+}
+.custom-tabs .tab-item.tab-active .tab-text.data-v-93d44bec {
+  color: #2979ff;
+  font-weight: 500;
+}
+@-webkit-keyframes slideIn-data-v-93d44bec {
+0% {
+    width: 0;
+}
+100% {
+    width: 80rpx;
+}
+}
+@keyframes slideIn-data-v-93d44bec {
+0% {
+    width: 0;
+}
+100% {
+    width: 80rpx;
+}
+}
+/* 内容区域 */
+.content.data-v-93d44bec {
+  padding: 30rpx;
+}
+.tab-content.data-v-93d44bec {
+  -webkit-animation: fadeIn-data-v-93d44bec 0.3s ease;
+          animation: fadeIn-data-v-93d44bec 0.3s ease;
+}
+@-webkit-keyframes fadeIn-data-v-93d44bec {
+0% {
+    opacity: 0;
+    -webkit-transform: translateY(20rpx);
+            transform: translateY(20rpx);
+}
+100% {
+    opacity: 1;
+    -webkit-transform: translateY(0);
+            transform: translateY(0);
+}
+}
+@keyframes fadeIn-data-v-93d44bec {
+0% {
+    opacity: 0;
+    -webkit-transform: translateY(20rpx);
+            transform: translateY(20rpx);
+}
+100% {
+    opacity: 1;
+    -webkit-transform: translateY(0);
+            transform: translateY(0);
+}
+}
+/* 标题样式 */
+.section-title.data-v-93d44bec {
+  display: flex;
+  align-items: center;
+  margin-bottom: 40rpx;
+}
+.section-title .title-icon.data-v-93d44bec {
+  width: 50rpx;
+  height: 50rpx;
+  margin-right: 20rpx;
+}
+.section-title .title-text.data-v-93d44bec {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #303133;
+}
+/* 岗位网格 */
+.position-grid.data-v-93d44bec {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+}
+.position-card.data-v-93d44bec {
+  background-color: #ffffff;
+  border-radius: 16rpx;
+  padding: 40rpx 20rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+  aspect-ratio: 1/1;
+  position: relative;
+  overflow: hidden;
+}
+.position-card.data-v-93d44bec::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(41, 121, 255, 0.05) 0%, rgba(41, 121, 255, 0.1) 100%);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.position-card.data-v-93d44bec:hover::before, .position-card-active.data-v-93d44bec::before {
+  opacity: 1;
+}
+.position-card-active.data-v-93d44bec {
+  -webkit-transform: scale(0.98);
+          transform: scale(0.98);
+  box-shadow: 0 2rpx 8rpx rgba(41, 121, 255, 0.2);
+}
+.position-card .position-name-wrap.data-v-93d44bec {
+  text-align: center;
+  z-index: 1;
+}
+.position-card .position-name-wrap .position-name.data-v-93d44bec {
+  font-size: 32rpx;
+  color: #303133;
+  font-weight: 500;
+}
+.position-card .position-desc.data-v-93d44bec {
+  font-size: 24rpx;
+  color: #909399;
+  margin-top: 10rpx;
+  z-index: 1;
+}
+/* 报告列表 */
+.report-list.data-v-93d44bec {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+.report-card.data-v-93d44bec {
+  background-color: #ffffff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+  transition: all 0.2s ease;
+}
+.report-card.data-v-93d44bec:hover {
+  -webkit-transform: translateY(-2rpx);
+          transform: translateY(-2rpx);
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.1);
+}
+.report-card .card-header.data-v-93d44bec {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+.report-card .card-header .report-position.data-v-93d44bec {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #303133;
+  flex: 1;
+}
+.report-card .card-header .report-score.data-v-93d44bec {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #2979ff;
+  margin-left: 20rpx;
+}
+.report-card .card-body .report-time.data-v-93d44bec {
+  font-size: 26rpx;
+  color: #909399;
+}
+.report-card .card-footer.data-v-93d44bec {
+  margin-top: 30rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #f0f0f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 28rpx;
+  color: #606266;
+}
+.report-card .card-footer .arrow-icon.data-v-93d44bec {
+  font-size: 32rpx;
+  color: #909399;
+  transition: all 0.2s ease;
+}
+.report-card:active .card-footer .arrow-icon.data-v-93d44bec {
+  -webkit-transform: translateX(4rpx);
+          transform: translateX(4rpx);
+  color: #2979ff;
+}
+/* 空状态 */
+.empty-state.data-v-93d44bec {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+}
+.empty-state .empty-text.data-v-93d44bec {
+  font-size: 28rpx;
+  color: #909399;
+  margin-top: 20rpx;
+}
+/* 响应式适配 */
+@media screen and (max-width: 750rpx) {
+.position-grid.data-v-93d44bec {
+    grid-template-columns: 1fr;
+    gap: 16rpx;
+}
+.position-card.data-v-93d44bec {
+    aspect-ratio: 2/1;
+}
+}
